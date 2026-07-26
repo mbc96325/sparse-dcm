@@ -1,0 +1,33 @@
+.DS_Store
+.idea/
+.venv/
+__pycache__/
+*.py[cod]
+
+# Raw, prepared, and generated data
+external_data/
+real_data/
+swiss_data/
+synthetic_data/
+*.csv
+*.parquet
+*.pkl
+*.pickle
+*.npy
+*.npz
+
+# Experiment outputs and solver artifacts
+cv_outputs/
+estimation_result/
+logit_result/
+outputs/
+logs/
+*.log
+*.out
+*.html
+
+# Generated figures
+*.pdf
+*.png
+*.svg
+*.tiff

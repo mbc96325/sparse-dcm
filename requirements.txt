@@ -1,0 +1,11 @@
+# Versions used for the authoritative computational results.
+cvxpy==1.9.2
+gurobipy==13.0.2
+matplotlib==3.11.1
+numpy==2.5.1
+pandas==3.0.5
+rdata==1.1.0
+scipy==1.18.0
+
+# Used only by the legacy Swissmetro estimation script A02.
+biogeme>=3.2,<4
