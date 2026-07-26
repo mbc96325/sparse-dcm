@@ -515,8 +515,8 @@ def apply_safe_screening(certificates, K, max_selected, incumbent_value,
 # the paper method; additional switches retain diagnostic experiments.
 # ============================================================
 DEFAULT_SOLVER_CONFIG = {
-    "use_trust_region": True,     # trust-region constraint around the incumbent (paper Eq. 11)
-    "use_no_good_cuts": True,     # no-good cuts forbidding revisited supports (paper Eq. 12)
+    "use_trust_region": True,     # trust-region constraint around the incumbent
+    "use_no_good_cuts": True,     # no-good cuts forbidding revisited supports
     "use_safe_screening": False,  # optional residual-certificate indicator fixing
     "use_bundle_screening": False,  # optional restricted full-bundle diagnostic
     "bundle_screening_frequency": 5,
@@ -682,7 +682,7 @@ def solve_master(cuts, K, M, s_center, radius, rejected_supports,
             constraints.append(sum(hamming_terms) >= 1)
 
         for s_prev, objective_prev, gradient_prev in cuts:
-            # Outer-approximation cut on the aggregate objective (paper Eq. 9/13).
+            # Outer-approximation cut on the aggregate objective.
             constraints.append(
                 eta >= objective_prev + gradient_prev @ (s - s_prev)
             )
