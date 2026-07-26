@@ -197,7 +197,7 @@ def dataframe_to_latex(table):
             r"\multicolumn{1}{c}{\multirow{2}{*}{Opt./InAcc./No Sol.}} & "
             r"\multicolumn{2}{c}{F1} & \multicolumn{2}{c}{Runtime} \\",
             r"\cmidrule(lr){5-6}\cmidrule(lr){7-8}",
-            r" & & & & Big-$M$ & Sparse & Big-$M$ & Sparse \\",
+            r" & & & & Big-$M$ & Sparse-DCM & Big-$M$ & Sparse-DCM \\",
         ]
     else:
         alignment = "l" * len(table.columns)

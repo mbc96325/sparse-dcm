@@ -3,7 +3,7 @@
 This repository contains the implementation and experiment scripts accompanying
 the paper *Discrete Choice Models with Exact Parameter Sparsity*. Sparse-DCM
 estimates multinomial discrete choice models under an explicit cardinality
-constraint using a tailored outer-approximation algorithm.
+constraint using a perspective-root strengthened outer-approximation algorithm.
 
 The repository is code-only. Raw and processed datasets, solver logs, numerical
 results, and manuscript files are intentionally excluded.
@@ -85,14 +85,23 @@ companion to the paper.
 ## Code map
 
 - `B01_lasso_baseline.py`: L1-penalized MNL benchmark and post-selection refit.
-- `B02_sparse_DCM_outer_approximation.py`: Sparse-DCM outer approximation.
+- `B02_sparse_DCM_outer_approximation.py`: perspective-root strengthened
+  Sparse-DCM outer approximation.
 - `B03_big_M_baseline.py`: direct big-M benchmark implemented through CVXPY.
 - `D00_common.py`: shared model, metric, and result-schema utilities.
 - `D01_generate_pure_synthetic_dcm.py`: synthetic data generator.
 - `D02_run_synthetic_grid.py`: synthetic benchmark and ablation runner.
 - `D03_gradient_benchmark.py`: primal residual-gradient timing benchmark.
 - `D05_run_real_data.py`: real-data experiment runner.
+- `D14_run_perspective_strengthening.py`: paired root-strengthening experiment.
+- `D15_summarize_perspective_strengthening.py`: strengthening summary tables.
+- `D16_merge_strengthened_main_results.py`: validated replacement of legacy
+  method rows after a method-only rerun.
+- `D17_rerun_bigm_changed_budgets.py`: targeted Big-M reruns when the
+  strengthened method selects a different validation-tuned budget.
 - `D99_summarize_experiments.py`: tables and summary figures.
+- `test_strengthening_certificates.py`: certificate, selector-elimination, and
+  bound tests.
 - `run_office_experiments.sh`: complete reproducible experiment driver.
 
 The `A*` and `C*` scripts retain earlier Swissmetro and cross-validation

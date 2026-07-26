@@ -13,6 +13,7 @@ export MKL_NUM_THREADS=1
 export NUMEXPR_NUM_THREADS=1
 
 mkdir -p "$RUN_ROOT"/{synthetic,ablation,bigm,gradient,real,tables,figures}
+mkdir -p "$RUN_ROOT/strengthening"
 mkdir -p "$BASE/logs/$RUN_ID" "$BASE/run_state"
 printf '%s\n' "$RUN_ID" > "$BASE/run_state/latest_run.txt"
 "$PY" -m pip freeze > "$RUN_ROOT/environment_freeze.txt"
@@ -76,6 +77,21 @@ done
   --inputs "$RUN_ROOT/ablation/ablation_*.csv" \
   --out "$RUN_ROOT/ablation/ablation_results.csv" \
   > "$BASE/logs/$RUN_ID/merge_ablation.log" 2>&1
+
+"$PY" -u D14_run_perspective_strengthening.py \
+  --out "$RUN_ROOT/strengthening/perspective_strengthening.csv" \
+  --variants base perspective \
+  --sample-sizes 500 5000 10000 \
+  --candidate-sizes 25 100 500 \
+  --support-sizes 10 --rhos 0.3 --seeds 0 1 2 3 4 \
+  --max-iter 50 \
+  > "$BASE/logs/$RUN_ID/perspective_strengthening.log" 2>&1
+"$PY" D15_summarize_perspective_strengthening.py \
+  --input "$RUN_ROOT/strengthening/perspective_strengthening.csv" \
+  --summary-out "$RUN_ROOT/strengthening/perspective_strengthening_summary.csv" \
+  --paired-out "$RUN_ROOT/strengthening/perspective_strengthening_paired.csv" \
+  --latex-out "$RUN_ROOT/strengthening/perspective_strengthening_table.tex" \
+  > "$BASE/logs/$RUN_ID/summarize_perspective_strengthening.log" 2>&1
 
 "$PY" -u D03_gradient_benchmark.py \
   --sizes 500 1000 2000 5000 10000 \

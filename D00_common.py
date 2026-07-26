@@ -280,7 +280,17 @@ RESULT_SCHEMA_FIELDS = [
     "z_est", "z_true",
     # --- computational metrics ------------------------------------------
     "runtime_sec",
-    "n_master_solves", "n_primal_solves", "n_oa_cuts",
+    "n_master_solves", "n_root_master_solves",
+    "n_perspective_root_solves", "n_root_rounding_solves",
+    "n_primal_solves", "n_fractional_primal_solves",
+    "n_oa_cuts", "n_fractional_cuts", "n_bundle_certificates",
+    "n_screening_rounds", "n_screened_zero", "n_screened_one",
+    "n_screening_conflicts", "screening_time_sec",
+    "n_bundle_screening_rounds", "n_bundle_screening_solves",
+    "bundle_screening_time_sec",
+    "perspective_root_time_sec", "perspective_root_primal",
+    "perspective_root_gap", "perspective_root_fixed_s_gap",
+    "remaining_binary_variables", "root_lower_bound",
     "optimality_gap", "global_lower_bound", "n_global_master_checks",
     "max_inner_primal_dual_gap", "n_inner_solver_warnings",
     "status",               # solver / run status string

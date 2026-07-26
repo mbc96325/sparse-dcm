@@ -59,9 +59,12 @@ from D00_common import RESULT_SCHEMA_FIELDS
 
 # Canonical method display order; unknown methods (e.g. ablation labels) sort after.
 METHOD_ORDER = ["Oracle", "MNL", "L1-Lasso", "BigM-MINLP", "Sparse-DCM"]
-ABLATION_ORDER = ["SDCM (no TR)", "SDCM"]
+ABLATION_ORDER = [
+    "SDCM (no TR)",
+    "SDCM",
+]
 ABLATION_LABEL_MAP = {
-    "SDCM+NoGood": "SDCM (no TR)",
+    "SDCM+NoGood": "SDCM (base)",
     "SDCM-Full": "SDCM",
 }
 # Ablation labels are anything outside the canonical baseline set.
@@ -232,6 +235,10 @@ def table_ablation(df, out_dir):
             "Runtime (s)": fmt_mean_std(sub["runtime_sec"], 2),
             "Master solves": fmt_mean_std(sub["n_master_solves"], 1) if has_data(df, "n_master_solves") else "",
             "OA cuts": fmt_mean_std(sub["n_oa_cuts"], 1) if has_data(df, "n_oa_cuts") else "",
+            "Fixed zero": fmt_mean_std(sub["n_screened_zero"], 1) if has_data(df, "n_screened_zero") else "",
+            "Fixed one": fmt_mean_std(sub["n_screened_one"], 1) if has_data(df, "n_screened_one") else "",
+            "Fractional cuts": fmt_mean_std(sub["n_fractional_cuts"], 1) if has_data(df, "n_fractional_cuts") else "",
+            "Bundle certificates": fmt_mean_std(sub["n_bundle_certificates"], 1) if has_data(df, "n_bundle_certificates") else "",
         })
     table = pd.DataFrame(rows)
     save_table(table, out_dir, "ablation_by_method")

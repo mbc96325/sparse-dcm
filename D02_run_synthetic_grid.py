@@ -50,12 +50,18 @@ DEFAULT_SUPPORT_CANDIDATES = [3, 5, 8, 10, 12, 16, 20, 30, 50]
 # Penalty grid for the Lasso path.
 DEFAULT_LASSO_LAMBDAS = [0.0, 0.5, 1.0, 2.0, 5.0, 10.0, 20.0, 50.0, 100.0]
 
-# RQ3 ablation variants over the trust-region master-problem component. Run with
-# --ablation. The primal-vs-dual gradient timing comparison is implemented as a
-# separate benchmark in D03_gradient_benchmark.py.
+# The trust-region ablation changes only the trust-region switch. Perspective
+# strengthening and no-good cuts remain active in both variants.
 ABLATION_VARIANTS = [
-    ("SDCM (no TR)", dict(use_trust_region=False, use_no_good_cuts=True)),
-    ("SDCM",         None),
+    (
+        "SDCM (no TR)",
+        dict(
+            use_trust_region=False,
+            use_no_good_cuts=True,
+            use_perspective_root=True,
+        ),
+    ),
+    ("SDCM", None),
 ]
 
 
@@ -247,8 +253,30 @@ def run_sparse_dcm(manifest_row, splits, spec, param_names, beta_true, true_acti
     # Computational metrics from the selected candidate's solve (RQ2/RQ3).
     row.update(
         target_support_size=best_M, gamma=gamma, runtime_sec=round(runtime, 4),
-        n_master_solves=stats["n_master_solves"], n_primal_solves=stats["n_primal_solves"],
-        n_oa_cuts=stats["n_oa_cuts"], optimality_gap=stats["optimality_gap"],
+        n_master_solves=stats["n_master_solves"],
+        n_root_master_solves=stats["n_root_master_solves"],
+        n_perspective_root_solves=stats["n_perspective_root_solves"],
+        n_root_rounding_solves=stats["n_root_rounding_solves"],
+        n_primal_solves=stats["n_primal_solves"],
+        n_fractional_primal_solves=stats["n_fractional_primal_solves"],
+        n_oa_cuts=stats["n_oa_cuts"],
+        n_fractional_cuts=stats["n_fractional_cuts"],
+        n_bundle_certificates=stats["n_bundle_certificates"],
+        n_screening_rounds=stats["n_screening_rounds"],
+        n_screened_zero=stats["n_screened_zero"],
+        n_screened_one=stats["n_screened_one"],
+        n_screening_conflicts=stats["n_screening_conflicts"],
+        screening_time_sec=stats["screening_time_sec"],
+        n_bundle_screening_rounds=stats["n_bundle_screening_rounds"],
+        n_bundle_screening_solves=stats["n_bundle_screening_solves"],
+        bundle_screening_time_sec=stats["bundle_screening_time_sec"],
+        perspective_root_time_sec=stats["perspective_root_time_sec"],
+        perspective_root_primal=stats["perspective_root_primal"],
+        perspective_root_gap=stats["perspective_root_gap"],
+        perspective_root_fixed_s_gap=stats["perspective_root_fixed_s_gap"],
+        remaining_binary_variables=stats["remaining_binary_variables"],
+        root_lower_bound=stats["root_lower_bound"],
+        optimality_gap=stats["optimality_gap"],
         global_lower_bound=stats["global_lower_bound"],
         n_global_master_checks=stats["n_global_master_checks"],
         max_inner_primal_dual_gap=stats["max_inner_primal_dual_gap"],
